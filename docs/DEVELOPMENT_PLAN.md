@@ -10,8 +10,8 @@
 | 단계 | 상태 | 산출물 |
 |---|---|---|
 | 0. 프로젝트 틀 | ✅ | CLAUDE.md, docs/ |
-| 1. 인터뷰 → 정의서 | 🔄 | 01_interview.md |
-| 2. 추가 기능 제안·결정 | ⏳ | 02_feature_proposals.md |
+| 1. 인터뷰 → 정의서 | ✅ 승인 (2026-12-07) | 01_interview.md |
+| 2. 추가 기능 제안·결정 | 🔄 | 02_feature_proposals.md |
 | 3. 설계도 v1 | ⏳ | 03_blueprint.md |
 | 4. 기술·배포 결정 | ⏳ | 04_build_and_release.md |
 | 5. 설계도 v2 | ⏳ | 03_blueprint.md (v2) |
