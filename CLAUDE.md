@@ -17,7 +17,7 @@
 - 브랜치: `main`(운영, 병합은 개발자 승인 후) / 작업 브랜치. 이 세션의 작업 브랜치에서만 push한다. (`dev`는 D-016으로 사용 안 함)
 - 커밋: Conventional Commits, 영어 제목. 코드 스타일: Prettier + ESLint + TypeScript strict.
 - 마일스톤마다 `docs/reviews/M{n}.md`에 리뷰 기록. 태그 v0.1.0 … v1.0.0.
-- 앱 이름 "용돈기입장", URL 경로 `/PocketRecord/`, DB 이름 `pocketrecord`.
+- 앱 이름 "찡이 용돈"(D-020, 이전 "용돈기입장"), URL 경로 `/PocketRecord/`, DB 이름 `pocketrecord`.
 
 ## 명령
 - `npm test` / `npm run test:tz` / `npm run e2e`(빌드 후) / `npm run lint` / `npm run build`

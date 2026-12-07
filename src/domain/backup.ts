@@ -40,7 +40,7 @@ export function parseBackup(text: string): ParseResult {
   } catch {
     return { ok: false, errors: ['JSON 형식의 파일이 아니에요.'] }
   }
-  if (!isObj(raw) || raw.app !== BACKUP_APP) return { ok: false, errors: ['용돈기입장 백업 파일이 아니에요.'] }
+  if (!isObj(raw) || raw.app !== BACKUP_APP) return { ok: false, errors: ['찡이 용돈 백업 파일이 아니에요.'] }
   if (raw.format !== BACKUP_FORMAT)
     return { ok: false, errors: [`지원하지 않는 백업 형식이에요 (format ${String(raw.format)}).`] }
 

@@ -7,6 +7,7 @@ import { savingsTotal, unseenClosings } from '../../domain/closing'
 import { formatWon } from '../../domain/money'
 import { daysBetween, firstDayOf, formatMonth, lastDayOf, monthKeyOf } from '../../domain/month'
 import { CharacterSlot } from '../components/CharacterSlot'
+import { WalkingUsagi } from '../components/WalkingUsagi'
 import { TxRow } from '../components/TxRow'
 
 export const BACKUP_WARN_DAYS = 30 // V5
@@ -75,6 +76,8 @@ export function Home() {
           {savings < 0 ? `저축 ${formatWon(savings)}` : formatWon(savings)}
         </p>
       </section>
+
+      <WalkingUsagi />
 
       <button type="button" className={`backup-line ${backup.warn ? 'warn' : ''}`} onClick={() => setTab('settings')}>
         {backup.warn ? '⚠️ ' : '💾 '}

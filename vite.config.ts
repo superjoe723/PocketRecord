@@ -22,9 +22,9 @@ export default defineConfig({
       includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
         id: base,
-        name: '용돈기입장',
-        short_name: '용돈기입장',
-        description: '매월 용돈 잔액과 저축을 기록하는 개인용 용돈기입장',
+        name: '찡이 용돈',
+        short_name: '찡이 용돈',
+        description: '찡이의 매월 용돈 잔액과 저축을 기록하는 용돈기입장',
         lang: 'ko',
         start_url: base,
         scope: base,
