@@ -1,9 +1,9 @@
-import { slotImage } from '../../assets/characters/slots'
+import { ownImage } from '../../assets/characters/slots'
 import { CharacterSlot } from '../components/CharacterSlot'
 
 /** FN-12 / V6: in a browser tab the app is locked; only the install steps are shown. */
 export function InstallGuide() {
-  const hero = slotImage('welcome')
+  const hero = ownImage('welcome')
   return (
     <main className="screen install-guide">
       {hero ? <img className="hero" src={hero} alt="" /> : <CharacterSlot slot="home" size={96} />}

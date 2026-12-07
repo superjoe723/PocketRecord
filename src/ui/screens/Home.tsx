@@ -62,7 +62,7 @@ export function Home() {
               {b.balance < 0 ? `초과 ${formatWon(-b.balance)}` : formatWon(b.balance)}
             </p>
           </div>
-          <CharacterSlot slot="home" size={80} />
+          <CharacterSlot slot={b.balance < 0 ? 'over' : 'home'} size={80} />
         </div>
         <p className="breakdown">
           용돈 {formatWon(b.allowance)} · 수입 {formatWon(b.income, { sign: true })} · 지출 {formatWon(-b.expense)}

@@ -18,7 +18,7 @@ export function FirstUse({ today }: { today: string }) {
   }
   return (
     <main className="screen first-use">
-      <CharacterSlot slot="home" size={96} />
+      <CharacterSlot slot="first" size={96} />
       <h1>반가워요!</h1>
       <p>{formatMonth(monthKeyOf(today))} 용돈은 얼마예요?</p>
       <div className="amount-display" data-testid="amount-display">
