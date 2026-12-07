@@ -25,7 +25,7 @@
 ## M1~M6 (골격)
 | 마일스톤 | 주요 작업 | 완료 조건 |
 |---|---|---|
-| M1 | 프로젝트 골격(Vite+React+TS, ESLint, Prettier, Vitest), `domain/`(잔액·월 마감·통계·백업 검증), `data/`(Dexie, 마감 서비스) | 단위 테스트 통과(여러 달 경과·마이너스 저축·마감월 수정 재계산 포함), CI(`ci.yml`) |
+| M1 | 프로젝트 골격(Vite+React+TS, ESLint, Prettier, Vitest), `domain/`(잔액·월 마감·통계·백업 검증), `data/`(Dexie, 마감 서비스). **운영 앱 서비스 워커는 workbox `navigateFallbackDenylist`로 `/PocketRecord/(probe\|dev)/` 경로를 제외**(프로브·dev 탐색을 운영 앱 셸이 가로채지 않게). `deploy.yml`에 운영 앱 빌드를 추가하고 프로브 재확인 기간 동안 `probe/`도 계속 포함 | 단위 테스트 통과(여러 달 경과·마이너스 저축·마감월 수정 재계산 포함), CI(`ci.yml`) |
 | M2 | 홈, 입력 시트, 내역(수정·삭제·되돌리기), 월 용돈 설정, 최초 사용 흐름, 앱 게이트 | Playwright 입력 흐름 통과, 스크린샷 |
 | M3 | 카테고리 관리, 통계(도넛·막대), 월 마감 요약, 마감월 수정 | E2E, 스크린샷 |
 | M4 | 백업 내보내기·가져오기, 백업 일시·경고(FN-11), 설치 안내(FN-12), PWA·오프라인 | 실기기 확인표(`docs/reviews/M4.md`) |
