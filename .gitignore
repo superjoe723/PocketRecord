@@ -3,3 +3,6 @@ dist/
 _site/
 *.log
 .DS_Store
+dev-dist/
+test-results/
+playwright-report/
