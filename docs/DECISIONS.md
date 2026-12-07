@@ -81,3 +81,7 @@
 - 결정: 작업 브랜치 → `main`은 PR 없이 개발자가 직접 병합. M0는 `dev` 브랜치 없이 진행, `dev`는 M1 시작 때 개발자가 생성하거나 허락
 - 이유: 개발자 답변. Claude는 작업 브랜치에만 push 가능
 - 영향: M0 배포는 `main` 병합 후 Actions로 진행. 워크플로의 Actions 버전(checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5)은 공개 git 태그로 확인했으나 실제 실행은 첫 배포 때 검증됨
+
+## D-015 (2026-12-07) [M0] 프로브 배포 확인
+- 결정: M0 프로브 배포 성공 확인(PR #1 병합, Actions success, 운영·dev URL 200). 공개 URL 경로는 대소문자를 구분하므로 `PocketRecord` 표기 고정
+- 영향: 실기기 확인 단계로 이동. Actions 버전(v7/v6/v5)은 실제 실행으로 검증됨
