@@ -24,6 +24,19 @@ test('browser tab without install shows only the install guide (FN-12, V6)', asy
   await shot(page, '00-install-guide')
 })
 
+test('app name, walking Usagi on home and face burst on touch', async ({ page }) => {
+  await page.goto(APP)
+  await expect(page).toHaveTitle('찡이 용돈')
+  await typeAmount(page, '100000')
+  await page.getByRole('button', { name: '시작하기' }).click()
+  await expect(page.getByTestId('walking-usagi')).toBeVisible()
+  await page.mouse.click(200, 300)
+  await expect(page.locator('.burst-face').first()).toBeAttached()
+  await expect(page.locator('.burst-face')).toHaveCount(0, { timeout: 5000 })
+  const manifest = await (await page.request.get('/PocketRecord/manifest.webmanifest')).json()
+  expect(manifest.name).toBe('찡이 용돈')
+})
+
 test('full flow: first use → record → edit/undo → month close → backup/import', async ({ page }) => {
   await page.clock.setFixedTime(at('2026-11-20T10:00:00'))
   await page.goto(APP)

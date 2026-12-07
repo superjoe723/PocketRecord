@@ -858,3 +858,99 @@ h2 {
 .steps li {
   margin: 6px 0;
 }
+
+/* home: walking Usagi */
+.walk-strip {
+  position: relative;
+  height: 76px;
+  margin: 4px 0 12px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #e3f4ff 0%, #e3f4ff 45%, #d4efc0 45%, #c8e8ae 100%);
+  overflow: hidden;
+}
+
+.walker {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  animation: walk-x 14s linear infinite;
+}
+
+.walker img,
+.walker-emoji {
+  display: block;
+  width: 64px;
+  height: 64px;
+  font-size: 48px;
+  animation: walk-flip 14s steps(1) infinite;
+}
+
+@keyframes walk-x {
+  0% {
+    left: 0;
+  }
+  50% {
+    left: calc(100% - 64px);
+  }
+  100% {
+    left: 0;
+  }
+}
+
+@keyframes walk-flip {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+}
+
+.balance-card .character {
+  animation: bounce 2.4s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0);
+  }
+  75% {
+    transform: translateY(-3px) rotate(4deg);
+  }
+}
+
+/* touch: faces pour out of the touched point */
+.burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.burst-face {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  font-size: 24px;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walker,
+  .walker img,
+  .walker-emoji,
+  .balance-card .character {
+    animation: none;
+  }
+}

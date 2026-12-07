@@ -56,7 +56,7 @@ export function BackupPanel() {
       navigator.canShare({ files: [file] })
     if (canShareFiles) {
       navigator
-        .share({ files: [file], title: '용돈기입장 백업' })
+        .share({ files: [file], title: '찡이 용돈 백업' })
         .then(() => done())
         .catch((e: unknown) => {
           if ((e as { name?: string })?.name === 'AbortError') notify('백업을 취소했어요')

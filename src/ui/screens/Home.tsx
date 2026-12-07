@@ -7,6 +7,7 @@ import { savingsTotal, unseenClosings } from '../../domain/closing'
 import { formatWon } from '../../domain/money'
 import { daysBetween, firstDayOf, formatMonth, lastDayOf, monthKeyOf } from '../../domain/month'
 import { CharacterSlot } from '../components/CharacterSlot'
+import { WalkingUsagi } from '../components/WalkingUsagi'
 import { TxRow } from '../components/TxRow'
 
 export const BACKUP_WARN_DAYS = 30 // V5
@@ -62,7 +63,7 @@ export function Home() {
               {b.balance < 0 ? `초과 ${formatWon(-b.balance)}` : formatWon(b.balance)}
             </p>
           </div>
-          <CharacterSlot slot="home" size={80} />
+          <CharacterSlot slot={b.balance < 0 ? 'over' : 'home'} size={80} />
         </div>
         <p className="breakdown">
           용돈 {formatWon(b.allowance)} · 수입 {formatWon(b.income, { sign: true })} · 지출 {formatWon(-b.expense)}
@@ -75,6 +76,8 @@ export function Home() {
           {savings < 0 ? `저축 ${formatWon(savings)}` : formatWon(savings)}
         </p>
       </section>
+
+      <WalkingUsagi />
 
       <button type="button" className={`backup-line ${backup.warn ? 'warn' : ''}`} onClick={() => setTab('settings')}>
         {backup.warn ? '⚠️ ' : '💾 '}

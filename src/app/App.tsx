@@ -5,6 +5,7 @@ import { getMeta, runClosing } from '../data/repo'
 import type { Transaction } from '../domain/types'
 import { setBusyCheck } from '../pwa'
 import { CharacterSlot } from '../ui/components/CharacterSlot'
+import { FaceBurst } from '../ui/components/FaceBurst'
 import { FirstUse } from '../ui/screens/FirstUse'
 import { History } from '../ui/screens/History'
 import { Home } from '../ui/screens/Home'
@@ -20,7 +21,12 @@ const UNDO_MS = 5000 // Q9
 
 export function App() {
   const [allowed] = useState(() => isStandalone() || isBrowserBypass())
-  return allowed ? <Main /> : <InstallGuide />
+  return (
+    <>
+      <FaceBurst />
+      {allowed ? <Main /> : <InstallGuide />}
+    </>
+  )
 }
 
 function Main() {

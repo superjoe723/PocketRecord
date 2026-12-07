@@ -33,7 +33,7 @@ export function Stats() {
         <h2>카테고리별 지출</h2>
         {shares.length === 0 ? (
           <div className="empty">
-            <CharacterSlot slot="empty" size={80} />
+            <CharacterSlot slot="stats" size={80} />
             <p>이 달에는 지출이 없어요.</p>
           </div>
         ) : (

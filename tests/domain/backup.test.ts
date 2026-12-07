@@ -46,7 +46,7 @@ describe('parseBackup rejects invalid files without partial application', () => 
   }
   it('rejects non-JSON and foreign files', () => {
     expect(parseBackup('not json')).toEqual({ ok: false, errors: ['JSON 형식의 파일이 아니에요.'] })
-    expect(parseBackup('{"app":"other"}')).toEqual({ ok: false, errors: ['용돈기입장 백업 파일이 아니에요.'] })
+    expect(parseBackup('{"app":"other"}')).toEqual({ ok: false, errors: ['찡이 용돈 백업 파일이 아니에요.'] })
     expect(mutate((d) => (d.format = 2)).ok).toBe(false)
   })
   it('rejects broken fields', () => {
