@@ -1,0 +1,53 @@
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: probe/package-lock.json
+      - uses: actions/configure-pages@v6
+
+      # M0: the probe is built twice (production path and /dev/ path) to verify that
+      # both can coexist on the shared origin with separate DBs and service-worker scopes.
+      - name: Build probe
+        working-directory: probe
+        run: |
+          npm ci
+          PROBE_BASE=/PocketRecord/probe/ npx vite build --outDir ../_site/probe --emptyOutDir
+          PROBE_BASE=/PocketRecord/dev/probe/ npx vite build --outDir ../_site/dev/probe --emptyOutDir
+
+      - name: Landing page
+        run: cp site/index.html _site/index.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

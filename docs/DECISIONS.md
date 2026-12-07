@@ -76,3 +76,8 @@
 - 이유: 개발자 확인 ("개발 시작")
 - 영향: 제품 코드 작성 허용. M0(프로브)부터 진행. 남은 개발자 준비: Pages 소스 "GitHub Actions" 설정(M0 배포 전), 아내 폰 준비, 우사기 이미지(M4 전)
 - 참고: 작업 브랜치와 `main`이 공통 조상이 없어(main에는 `.claude/skills`만 존재) PR이 불가능했음 → `main`을 작업 브랜치에 `--allow-unrelated-histories`로 병합해 해소. 파일 충돌 없음
+
+## D-014 (2026-12-07) [M0] 병합 방식·dev 브랜치
+- 결정: 작업 브랜치 → `main`은 PR 없이 개발자가 직접 병합. M0는 `dev` 브랜치 없이 진행, `dev`는 M1 시작 때 개발자가 생성하거나 허락
+- 이유: 개발자 답변. Claude는 작업 브랜치에만 push 가능
+- 영향: M0 배포는 `main` 병합 후 Actions로 진행. 워크플로의 Actions 버전(checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5)은 공개 git 태그로 확인했으나 실제 실행은 첫 배포 때 검증됨

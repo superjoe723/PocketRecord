@@ -11,14 +11,14 @@
 
 | # | 작업 | 완료 조건 |
 |---|---|---|
-| M0-1 | `probe/` 격리 프로젝트(Vite + vite-plugin-pwa + Dexie, React 없음) | `npm run build` 성공, manifest·서비스 워커 생성, scope `/PocketRecord/probe/` |
-| M0-2 | 진단 화면: 실행 모드(standalone), UA, `persist()`/`persisted()`/`estimate()`, IndexedDB·localStorage 방문 기록(모드·시각 포함), 첫 기록 이후 경과일, 서비스 워커·오프라인 상태 | Chromium(Playwright)에서 항목이 채워짐 |
-| M0-3 | 파일 내보내기(`navigator.share({files})`, `canShare` 결과 표시, 대체 다운로드)·가져오기 | Chromium에서 대체 경로·가져오기 동작, 공유 결과를 로그에 기록 |
-| M0-4 | "결과 복사" 버튼(진단표 텍스트화) | 클립보드 복사 또는 선택 가능한 텍스트 표시 |
-| M0-5 | `deploy.yml`: `probe/`를 `/probe/`와 `/dev/probe/` 두 경로로 빌드해 하나의 Pages 아티팩트로 배포 | 로컬에서 두 경로가 서로 다른 DB·scope로 동작 확인 |
-| M0-6 | 임시 아이콘(PIL 생성 192·512·180) | 매니페스트에 연결 |
-| M0-7 | 실기기 확인표 `docs/reviews/M0.md` 템플릿 + 확인 절차 | 개발자가 따라 할 수 있는 순서 |
-| M0-8 | 개발자 조치: PR 병합 → Pages 배포 → 아내 폰에서 확인 → 결과 붙여넣기 | `docs/reviews/M0.md` 기록 |
+| M0-1 ✅ | `probe/` 격리 프로젝트(Vite + vite-plugin-pwa + Dexie, React 없음) | `npm run build` 성공, manifest·서비스 워커 생성, scope `/PocketRecord/probe/` |
+| M0-2 ✅ | 진단 화면: 실행 모드(standalone), UA, `persist()`/`persisted()`/`estimate()`, IndexedDB·localStorage 방문 기록(모드·시각 포함), 첫 기록 이후 경과일, 서비스 워커·오프라인 상태 | Chromium(Playwright)에서 항목이 채워짐 |
+| M0-3 ✅ | 파일 내보내기(`navigator.share({files})`, `canShare` 결과 표시, 대체 다운로드)·가져오기 | Chromium에서 대체 경로·가져오기 동작, 공유 결과를 로그에 기록 |
+| M0-4 ✅ | "결과 복사" 버튼(진단표 텍스트화) | 클립보드 복사 또는 선택 가능한 텍스트 표시 |
+| M0-5 ✅ | `deploy.yml`: `probe/`를 `/probe/`와 `/dev/probe/` 두 경로로 빌드해 하나의 Pages 아티팩트로 배포 | 로컬에서 두 경로가 서로 다른 DB·scope로 동작 확인 |
+| M0-6 ✅ | 임시 아이콘(PIL 생성 192·512·180) | 매니페스트에 연결 |
+| M0-7 ✅ | 실기기 확인표 `docs/reviews/M0.md` 템플릿 + 확인 절차 | 개발자가 따라 할 수 있는 순서 |
+| M0-8 🔑 | 개발자 조치: PR 병합 → Pages 배포 → 아내 폰에서 확인 → 결과 붙여넣기 | `docs/reviews/M0.md` 기록 |
 
 **주의**: 영속성 검증은 하루 만에 끝나지 않는다. 프로브는 첫 기록 시각을 저장하고, 7일·14일 뒤 다시 열어 "X일 전 데이터 유지됨"을 확인한다. 재확인 기간 동안 `probe/`는 배포물에 계속 포함하고(M1 이후 배포 포함), 아내 폰의 프로브 앱을 지우지 않는다. M1 착수는 이 재확인을 기다리지 않는다. 운영 앱 설치 전에 프로브 앱을 삭제한다.
 
