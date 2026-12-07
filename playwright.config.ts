@@ -19,6 +19,7 @@ export default defineConfig({
     timezoneId: 'Asia/Seoul',
     acceptDownloads: true,
     trace: 'off',
+    actionTimeout: 10_000,
   },
   webServer: {
     command: 'npm run preview',

@@ -23,24 +23,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: probe/package-lock.json
       - uses: actions/configure-pages@v6
-
-      # M0: the probe is built twice (production path and /dev/ path) to verify that
-      # both can coexist on the shared origin with separate DBs and service-worker scopes.
-      - name: Build probe
-        working-directory: probe
-        run: |
-          npm ci
-          PROBE_BASE=/PocketRecord/probe/ npx vite build --outDir ../_site/probe --emptyOutDir
-          PROBE_BASE=/PocketRecord/dev/probe/ npx vite build --outDir ../_site/dev/probe --emptyOutDir
-
-      - name: Landing page
-        run: cp site/index.html _site/index.html
-
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          path: dist
 
   deploy:
     needs: build

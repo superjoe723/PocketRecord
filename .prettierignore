@@ -6,3 +6,4 @@ docs
 .claude
 test-results
 playwright-report
+*.md

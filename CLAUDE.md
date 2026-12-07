@@ -11,10 +11,14 @@
 - 언어: 문서·대화는 한국어, 코드·식별자·커밋 제목은 영어.
 
 ## 현재 단계
-**개발 진행 중 — MVP 일괄 구현** (D-016: 실기기 확인·마일스톤 리뷰 생략). 설계도 v2(`docs/03_blueprint.md`)가 개발 기준. 애매한 점은 설계도 기본값을 따르고 결정 로그에 기록.
+**MVP 구현 완료 — `main` 병합·배포 대기** (D-016, 수용 기준 `docs/reviews/MVP.md`). 설계도 v2.1이 기준. 이후 변경은 개발자 확인 후 설계도·결정 로그 갱신.
 
 ## 개발 규칙 (D-012)
 - 브랜치: `main`(운영, 병합은 개발자 승인 후) / 작업 브랜치. 이 세션의 작업 브랜치에서만 push한다. (`dev`는 D-016으로 사용 안 함)
 - 커밋: Conventional Commits, 영어 제목. 코드 스타일: Prettier + ESLint + TypeScript strict.
 - 마일스톤마다 `docs/reviews/M{n}.md`에 리뷰 기록. 태그 v0.1.0 … v1.0.0.
 - 앱 이름 "용돈기입장", URL 경로 `/PocketRecord/`, DB 이름 `pocketrecord`.
+
+## 명령
+- `npm test` / `npm run test:tz` / `npm run e2e`(빌드 후) / `npm run lint` / `npm run build`
+- 로컬 확인은 `?browser=1`로 설치 게이트 우회
