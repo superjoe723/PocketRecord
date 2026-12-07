@@ -70,3 +70,9 @@
 - 결정: URL `superjoe723.github.io/PocketRecord/` 확정, DB 이름 `pocketrecord`/`pocketrecord-dev`, 패키지명 `pocketrecord`. 브랜치 main(운영)·dev(통합)·작업 브랜치, Conventional Commits(영어 제목), Prettier+ESLint+TS strict, 마일스톤 태그 v0.1.0…v1.0.0. 마일스톤 M0~M6 순서 그대로. 리뷰는 `docs/reviews/M{n}.md`. 초기 데이터 이관 없음. M0는 아내 아이폰(제작 사실을 알고 있음)에서 `/PocketRecord/probe/`로 확인 후 삭제. 우사기 이미지는 M4 전까지 개발자 제공.
 - 이유: 개발자 인터뷰 답변
 - 영향: 6단계 결정 항목 완료. 남은 것은 개발자 준비(Pages 소스 설정, 아내 폰)와 "개발 시작" 확인
+
+## D-013 (2026-12-07) [단계 6] "개발 시작" 확인
+- 결정: 개발 시작. 설계도 v2 + 6단계 체크리스트가 최종 개발 스펙
+- 이유: 개발자 확인 ("개발 시작")
+- 영향: 제품 코드 작성 허용. M0(프로브)부터 진행. 남은 개발자 준비: Pages 소스 "GitHub Actions" 설정(M0 배포 전), 아내 폰 준비, 우사기 이미지(M4 전)
+- 참고: 작업 브랜치와 `main`이 공통 조상이 없어(main에는 `.claude/skills`만 존재) PR이 불가능했음 → `main`을 작업 브랜치에 `--allow-unrelated-histories`로 병합해 해소. 파일 충돌 없음

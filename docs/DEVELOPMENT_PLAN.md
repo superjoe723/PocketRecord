@@ -15,4 +15,12 @@
 | 3. 설계도 v1 | ✅ (2026-12-07) | 03_blueprint.md |
 | 4. 기술·배포 결정 | ✅ (2026-12-07) | 04_build_and_release.md |
 | 5. 설계도 v2 | ✅ 작성 완료 (6단계에서 확인) | 03_blueprint.md (v2) |
-| 6. 착수 전 점검 | 🔄 "개발 시작" 확인 대기 | 06_preflight_checklist.md |
+| 6. 착수 전 점검 | ✅ (2026-12-07) | 06_preflight_checklist.md |
+| 7. 작업 분해 | 🔄 | 07_work_breakdown.md |
+| 8. 마일스톤 리뷰 | ⏳ | docs/reviews/M{n}.md |
+
+## 마일스톤 진행
+| 마일스톤 | 상태 |
+|---|---|
+| M0 프로브 | 🔄 진행 중 |
+| M1~M6 | ⏳ |
