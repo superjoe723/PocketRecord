@@ -35,7 +35,7 @@
 ### B2. 식별자·이름 — **배포 후 바꾸기 어려운 값은 ⚠️**
 | # | 항목 | Claude 제안 | 결정 |
 |---|---|---|---|
-| B2-1 ⚠️ | 공개 URL 경로 (= 저장소 이름) ✅ **`PocketRecord` 그대로 확정** | `https://superjoe723.github.io/PocketRecord/`. 저장소 이름을 바꾸면 URL·설치된 앱 주소가 바뀌어 아내 폰에 다시 설치해야 함. 대소문자 표기는 Pages 설정 후 확인 | ✅ 확정 |
+| B2-1 ⚠️ | 공개 URL 경로 (= 저장소 이름) ✅ **`PocketRecord` 그대로 확정** | `https://superjoe723.github.io/PocketRecord/`. 저장소 이름을 바꾸면 URL·설치된 앱 주소가 바뀌어 아내 폰에 다시 설치해야 함. 대소문자 표기: 배포 후 확인됨 — 경로는 대소문자를 구분하며 `PocketRecord`만 유효(M0 리뷰 참조) | ✅ 확정 |
 | B2-2 ⚠️ | 홈 화면에 표시될 앱 이름 | 한국어 이름(예: "용돈기입장") vs "PocketRecord". 설치 후 변경은 다시 설치 필요 | ✅ "용돈기입장" |
 | B2-3 ⚠️ | IndexedDB 이름 | 운영 `pocketrecord`, dev `pocketrecord-dev` (같은 origin 공유 때문). 배포 후 변경 시 데이터 이전 코드 필요 | ✅ 확정 (Claude) |
 | B2-4 | 패키지 이름 | `pocketrecord` | ✅ 확정 (Claude) |
