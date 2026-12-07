@@ -44,4 +44,4 @@
 
 ## 알려진 사항
 - `npm audit` 보통 등급: `vite-plugin-pwa → workbox-build → glob/minimatch`. 빌드 도구에만 쓰이고 배포되는 앱 코드에는 포함되지 않음.
-- 우사기 이미지 미제공: `src/assets/characters/`에 `home`·`saved`·`empty`·`settings` 이름으로 파일을 넣으면 교체됨.
+- 우사기 이미지 적용(2026-12-07, D-018): `src/assets/characters/`의 `home`·`saved`·`empty`·`settings`·`welcome`. 바꾸려면 같은 이름으로 파일 교체.

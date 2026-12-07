@@ -1,10 +1,12 @@
+import { slotImage } from '../../assets/characters/slots'
 import { CharacterSlot } from '../components/CharacterSlot'
 
 /** FN-12 / V6: in a browser tab the app is locked; only the install steps are shown. */
 export function InstallGuide() {
+  const hero = slotImage('welcome')
   return (
     <main className="screen install-guide">
-      <CharacterSlot slot="home" size={96} />
+      {hero ? <img className="hero" src={hero} alt="" /> : <CharacterSlot slot="home" size={96} />}
       <h1>홈 화면에 추가해 주세요</h1>
       <p>
         용돈기입장은 <b>홈 화면 앱</b>으로 써야 기록이 안전하게 남아요. 이 화면(브라우저)에서는 기록할 수 없어요.
