@@ -45,3 +45,13 @@
 ## 알려진 사항
 - `npm audit` 보통 등급: `vite-plugin-pwa → workbox-build → glob/minimatch`. 빌드 도구에만 쓰이고 배포되는 앱 코드에는 포함되지 않음.
 - 우사기 이미지 적용(2026-12-07, D-018): `src/assets/characters/`의 `home`·`saved`·`empty`·`settings`·`welcome`. 바꾸려면 같은 이름으로 파일 교체.
+
+## 배포 확인 (Claude, 2026-12-07)
+| 항목 | 결과 |
+|---|---|
+| PR #2 병합, "Deploy Pages" | ✅ success |
+| `/PocketRecord/` | ✅ 200, 제목 용돈기입장, 브라우저 탭에서 설치 안내·배너 이미지 표시 |
+| `?browser=1` | ✅ 첫 사용 화면, 콘솔 오류 없음 |
+| `manifest.webmanifest`, `sw.js`, 아이콘 | ✅ 200, scope `/PocketRecord/` |
+| 서비스 워커 | ✅ 활성화 후 제어, 사전 캐시 14개(이미지 5개 포함), 오프라인 재방문 동작 (Chromium) |
+| `/PocketRecord/probe/` | ✅ 404 (제거됨) |
