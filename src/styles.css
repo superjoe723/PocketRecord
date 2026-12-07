@@ -954,3 +954,18 @@ h2 {
     animation: none;
   }
 }
+
+.code-box {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line, #eee);
+  border-radius: 12px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  word-break: break-all;
+  resize: none;
+  background: #fffdf6;
+  color: inherit;
+}

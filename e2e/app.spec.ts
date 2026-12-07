@@ -37,6 +37,27 @@ test('app name, walking Usagi on home and face burst on touch', async ({ page })
   expect(manifest.name).toBe('찡이 용돈')
 })
 
+test('weekly reminder setting (D-021)', async ({ page }) => {
+  await page.goto(APP)
+  await typeAmount(page, '100000')
+  await page.getByRole('button', { name: '시작하기' }).click()
+  await tab(page, '설정').click()
+  await expect(page.getByTestId('push-unsupported')).toBeVisible()
+
+  // Installed app: the switch is offered. Headless Chromium has no push service, so the failure message shows.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'standalone', { value: true })
+    Object.defineProperty(Notification, 'permission', { get: () => 'default' })
+    Notification.requestPermission = async () => 'granted'
+  })
+  await page.reload()
+  await tab(page, '설정').click()
+  const on = page.getByRole('button', { name: '주 1회 기록 알림 켜기' })
+  await expect(on).toBeVisible()
+  await on.click()
+  await expect(page.getByRole('status')).toContainText('알림을 켜지 못했어요')
+})
+
 test('full flow: first use → record → edit/undo → month close → backup/import', async ({ page }) => {
   await page.clock.setFixedTime(at('2026-11-20T10:00:00'))
   await page.goto(APP)

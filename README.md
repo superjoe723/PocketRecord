@@ -19,3 +19,10 @@ npm run lint && npm run build
 
 ## 캐릭터 이미지
 `src/assets/characters/`에 `home`, `saved`, `empty`, `settings` 이름의 이미지 파일을 넣으면 해당 화면에 표시된다(없으면 이모지). 저장소와 사이트는 공개 상태다.
+
+## 주 1회 기록 알림 (D-021)
+1. 저장소 Settings → Secrets and variables → Actions → New repository secret: `VAPID_PRIVATE_KEY` (개인키, 공개 금지)
+2. 앱 설정 → 기록 알림 → "주 1회 기록 알림 켜기" → "알림 코드 복사"
+3. 받은 코드를 Secret `PUSH_SUBSCRIPTION`으로 등록 (여러 기기면 줄바꿈으로 구분)
+4. Actions → "Weekly reminder" → Run workflow 로 바로 시험. 이후 매주 일요일 밤 9시쯤 자동 전송
+- 실행이 "expired(410)"로 실패하면 앱에서 알림을 다시 켜고 새 코드를 등록한다. 60일간 커밋이 없어 예약 실행이 꺼지면 Actions 탭에서 다시 켠다.

@@ -9,6 +9,7 @@ import { CharacterSlot } from '../components/CharacterSlot'
 import { AllowanceSheet } from './AllowanceSheet'
 import { BackupPanel } from './BackupPanel'
 import { CategoryManager } from './CategoryManager'
+import { NotificationPanel } from './NotificationPanel'
 
 export function Settings() {
   const { today } = useApp()
@@ -61,6 +62,8 @@ export function Settings() {
       </section>
 
       <BackupPanel />
+
+      <NotificationPanel />
 
       <section className="card about">
         <h2>앱 정보</h2>
