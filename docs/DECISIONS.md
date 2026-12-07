@@ -65,3 +65,8 @@
 - 이유: 개발자 인터뷰 답변(모두 Claude 기본값과 동일)
 - 영향: 설계도 17장 기본값 확정. 앱 이름은 설치 후 변경이 어려우므로 확정값으로 취급
 - 참고: 저장소 public 전환 확인(2026-12-07). Pages API는 프록시가 차단해 Pages 소스 설정은 개발자가 직접 수행
+
+## D-012 (2026-12-07) [단계 6] 식별자·저장소 규칙·마일스톤·리뷰 결정
+- 결정: URL `superjoe723.github.io/PocketRecord/` 확정, DB 이름 `pocketrecord`/`pocketrecord-dev`, 패키지명 `pocketrecord`. 브랜치 main(운영)·dev(통합)·작업 브랜치, Conventional Commits(영어 제목), Prettier+ESLint+TS strict, 마일스톤 태그 v0.1.0…v1.0.0. 마일스톤 M0~M6 순서 그대로. 리뷰는 `docs/reviews/M{n}.md`. 초기 데이터 이관 없음. M0는 아내 아이폰(제작 사실을 알고 있음)에서 `/PocketRecord/probe/`로 확인 후 삭제. 우사기 이미지는 M4 전까지 개발자 제공.
+- 이유: 개발자 인터뷰 답변
+- 영향: 6단계 결정 항목 완료. 남은 것은 개발자 준비(Pages 소스 설정, 아내 폰)와 "개발 시작" 확인
