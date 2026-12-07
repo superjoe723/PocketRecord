@@ -50,6 +50,7 @@ describe('parseBackup rejects invalid files without partial application', () => 
     expect(mutate((d) => (d.format = 2)).ok).toBe(false)
   })
   it('rejects broken fields', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- mutating arbitrary JSON in tests
     const cases: Array<(d: Record<string, any>) => void> = [
       (d) => (d.meta.firstMonth = '2026-13'),
       (d) => (d.allowances = []),
